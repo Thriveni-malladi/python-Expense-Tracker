@@ -1,0 +1,30 @@
+[
+    {
+        "id": 1,
+        "date": "2026-12-24",
+        "category": "Food",
+        "description": "Lunch",
+        "amount": 250
+    },
+    {
+        "id": 2,
+        "date": "2026-12-24",
+        "category": "Travel",
+        "description": "Bus fare",
+        "amount": 50
+    },
+    {
+        "id": 5,
+        "date": "2026-12-25",
+        "category": "health",
+        "description": "medicine",
+        "amount": 1000.0
+    },
+    {
+        "id": 6,
+        "date": "2026-12-25",
+        "category": "Food",
+        "description": "tiffen",
+        "amount": 50.0
+    }
+]
