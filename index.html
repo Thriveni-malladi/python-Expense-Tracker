@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>💰 Expense Tracker</h1>
+        <p>Manage your money. Track your expenses.</p>
+    </header>
+
+    <main class="container">
+
+        <section class="summary">
+            <h2>Total Expenses</h2>
+            <h1>₹{{ "%.2f"|format(total) }}</h1>
+        </section>
+
+        <section class="form-section">
+            <h2>➕ Add New Expense</h2>
+
+            <form action="{{ url_for('add_expense') }}" method="POST">
+
+                <input type="text" name="category"
+                       placeholder="Enter category (Food, Travel...)"
+                       required>
+
+                <input type="text" name="description"
+                       placeholder="Enter description"
+                       required>
+
+                <input type="number" name="amount"
+                       placeholder="Enter amount"
+                       min="0.01" step="0.01" required>
+
+                <button type="submit">Add Expense</button>
+
+            </form>
+        </section>
+
+        <section class="expenses-section">
+            <h2>📋 Expense History</h2>
+
+            {% if expenses %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for expense in expenses %}
+                        <tr>
+                            <td>{{ expense.id }}</td>
+                            <td>{{ expense.date }}</td>
+                            <td>{{ expense.category }}</td>
+                            <td>{{ expense.description }}</td>
+                            <td>₹{{ "%.2f"|format(expense.amount) }}</td>
+                            <td>
+                                <form action="{{ url_for('delete_expense', expense_id=expense.id) }}"
+                                      method="POST">
+                                    <button class="delete-btn" type="submit">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+                <p class="empty-message">No expenses yet. Add your first expense!</p>
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Expense Tracker | Built with Python and Flask</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
